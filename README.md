@@ -1,6 +1,6 @@
 # Frontier Agent Skills
 
-Frontier Agent Skills (FAS) provides sixteen skills in `skills/` for software development, review, documentation, planning and evaluation. The current source bundle is `frontier-engineering/11.7.0`. FAS supports Antigravity CLI (`agy`), Codex, Pi, ZCode and Hermes Agent through their native skill or plugin mechanisms. It also includes a Qoder plugin manifest, but Qoder runtime behavior remains unverified.
+Frontier Agent Skills (FAS) provides sixteen skills in `skills/` for software development, review, documentation, planning and evaluation. The current source bundle is `frontier-engineering/11.8.0`. FAS supports Antigravity CLI (`agy`), Codex, Pi, ZCode and Hermes Agent through their native skill or plugin mechanisms. It also includes a Qoder plugin manifest, but Qoder runtime behavior remains unverified.
 
 ## Install on Antigravity CLI (`agy`)
 
@@ -87,7 +87,7 @@ Eligibility does not guarantee selection. A source flag does not prove runtime b
 
 ## Source and release status
 
-Version 11.7.0 is prepared source. The [published 11.3.0 release](https://github.com/Rycen7822/Frontier-Agent-skills/releases/tag/frontier-engineering-v11.3.0) contains older artifacts. A source version change does not publish a release. Use [the release notes](RELEASE_NOTES.md) to distinguish source additions from published artifacts.
+Version 11.8.0 matches [the published 11.8.0 release](https://github.com/Rycen7822/Frontier-Agent-skills/releases/tag/frontier-engineering-v11.8.0). A source version change does not automatically publish a release. Use [the release notes](RELEASE_NOTES.md) to distinguish source additions from published artifacts.
 
 Repository tests, package checks and isolated host checks establish engineering behavior. They do not measure task success or model effectiveness.
 

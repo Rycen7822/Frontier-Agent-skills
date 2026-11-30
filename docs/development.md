@@ -2,7 +2,7 @@
 
 This guide covers repository maintenance. New users should start with [the README](../README.md) and [host installation](hosts.md).
 
-The current source identity is `frontier-engineering/11.7.0` with schema epoch 9. The activation ceiling is `implicit_local_pilot`, and `remote_writes` is `false`. Source preparation and release publication are separate operations. See [release notes](../RELEASE_NOTES.md) for source history and [the published 11.3.0 release](https://github.com/Rycen7822/Frontier-Agent-skills/releases/tag/frontier-engineering-v11.3.0) for released artifacts.
+The current source identity is `frontier-engineering/11.8.0` with schema epoch 9. The activation ceiling is `implicit_local_pilot`, and `remote_writes` is `false`. Source preparation and release publication are separate operations. See [release notes](../RELEASE_NOTES.md) for source history and [the published 11.8.0 release](https://github.com/Rycen7822/Frontier-Agent-skills/releases/tag/frontier-engineering-v11.8.0) for released artifacts.
 
 ## Source and generated files
 
@@ -24,7 +24,7 @@ Run the applicable commands in the `quick`, `extended` and `release` arrays in `
 
 ## Build an Antigravity (`agy`) plugin
 
-The native Antigravity plugin identity is `frontier-engineering` version 11.7.0 with display name `Frontier Engineering`. Because Antigravity scans `skills/` one level deep and enforces a 24,000-byte skill body cap, `scripts/build_agy_plugin.py` flattens all sixteen skills (including `skills/.manual/*`) into `plugins/frontier-engineering/skills/<skill>/`, verifies every `SKILL.md` body against the 24,000-byte limit and manual-invocation policy, and writes a native `plugin.json` from `packaging/agy-plugin/plugin.json.template`:
+The native Antigravity plugin identity is `frontier-engineering` version 11.8.0 with display name `Frontier Engineering`. Because Antigravity scans `skills/` one level deep and enforces a 24,000-byte skill body cap, `scripts/build_agy_plugin.py` flattens all sixteen skills (including `skills/.manual/*`) into `plugins/frontier-engineering/skills/<skill>/`, verifies every `SKILL.md` body against the 24,000-byte limit and manual-invocation policy, and writes a native `plugin.json` from `packaging/agy-plugin/plugin.json.template`:
 
 ```sh
 python3 scripts/build_agy_plugin.py --validate-cli
@@ -44,7 +44,7 @@ python3 scripts/build_agy_plugin.py \
 
 ## Build a Codex marketplace
 
-The plugin identity is `frontier-engineering-plugin` version 11.7.0 with display name `Frontier Engineering`. Its layout is:
+The plugin identity is `frontier-engineering-plugin` version 11.8.0 with display name `Frontier Engineering`. Its layout is:
 
 ```text
 frontier-engineering-plugin/

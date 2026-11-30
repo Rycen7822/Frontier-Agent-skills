@@ -1,6 +1,6 @@
 {
   "bundle_schema_version": "3.0",
-  "bundle_version": "11.7.0",
+  "bundle_version": "11.8.0",
   "skills": [
     {
       "id": "clean-code-comments",

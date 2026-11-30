@@ -1,8 +1,8 @@
 {
   "activation_ceiling": "implicit_local_pilot",
-  "bundle_id": "frontier-engineering/11.7.0",
+  "bundle_id": "frontier-engineering/11.8.0",
   "compatible_schema_epoch": 9,
-  "release_build_id": "build-d85ca67b888da39ed20adea1",
+  "release_build_id": "build-d86de44050b99a2da806f728",
   "remote_writes": false,
   "schema_version": "frontier-engineering-bundle/2.0",
   "skills": {
