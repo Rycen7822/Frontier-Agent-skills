@@ -1,0 +1,16 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "frontier-engineering",
+  "displayName": "Frontier Engineering",
+  "description": "Engineering skills for development, investigation, design, debugging, review, simplification, testing behavior, runtime verification, planning, writing and evaluation.",
+  "author": {
+    "name": "Rycen7822"
+  },
+  "homepage": "https://github.com/Rycen7822/Frontier-Agent-skills",
+  "repository": "https://github.com/Rycen7822/Frontier-Agent-skills",
+  "suggestedPrompts": [
+    "Review the current diff for actionable defects.",
+    "Diagnose why this test or runtime behavior is failing.",
+    "Write a concrete implementation plan for these settled decisions."
+  ]
+}

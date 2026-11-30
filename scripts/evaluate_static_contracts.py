@@ -71,14 +71,17 @@ MODEL_FACING_EXACT = (
     "skills/skill-evaluator/agents/openai.yaml",
     "skills/long-document-segmented-writing/SKILL.md",
     "skills/long-document-segmented-writing/agents/openai.yaml",
+    "packaging/agy-plugin/plugin.json.template",
     "packaging/codex-plugin/plugin.json.template",
     "packaging/qoder-plugin/plugin.json.template",
+    "plugins/frontier-engineering/plugin.json",
     ".qoder-plugin/plugin.json",
     ".zcode-plugin/plugin.json",
     "marketplace.json",
 )
 MODEL_FACING_DIRS = (
     "skills/.manual/codebase-improve/references",
+    "skills/.manual/improve-docs/references",
     "skills/software-quality-workflows/references",
     "skills/software-design/operator",
     "skills/code-review/references",

@@ -9,7 +9,7 @@ argument-hint: '<request>'
 
 Use only after the user explicitly invokes `improve-docs`. Write or improve technical documentation, specs, decision docs, RFCs, READMEs, API docs, tutorials, how-to guides, reference material and explanations in the requested scope. Default to editing files directly. Unless the user explicitly requests collaboration, do not ask the user to choose a workflow, answer routine questions, approve outlines or sections, or perform review steps. An audit-only or otherwise read-only request stays read-only.
 
-This single skill adapts Doc Co-Authoring, Technical Writing, Unslop and Humanizer for autonomous technical-document work. Apply the documentation standards while drafting and refining. Gather context, edit and review without waiting for user confirmation. Apply the Humanizer process before reader testing and again to passages changed by reader-driven fixes. No other skill or reference file is required.
+This single skill adapts Doc Co-Authoring, Technical Writing, Unslop and Humanizer for autonomous technical-document work. Apply the documentation standards while drafting and refining. Gather context, edit and review without waiting for user confirmation. Apply the Humanizer process before reader testing and again to passages changed by reader-driven fixes, using [the Humanizer pattern catalog](#humanizer-patterns). No other skill is required.
 
 Never invent facts to make prose more specific. When evidence is missing, use a simpler supported statement or report the gap and continue work that remains well defined. Humanizer's writing-sample exceptions do not override a narrower applicable documentation rule.
 
@@ -195,6 +195,18 @@ Without a sample, match the document's established technical voice and its inten
 #### What to return
 
 **File mode (default).** When the user names a file, read the whole current file from disk first, even if you wrote it in this session. Read long files in chunks until every section has been covered. Run the full process, write only the final text to the file, and change prose only: keep code blocks, inline code, commands, paths, YAML metadata, data, and link targets unchanged. Then report how many sections you reviewed and name any you could not cover.
+
+### Pattern catalog
+
+Before running the Humanizer pass, read [humanizer-patterns.md](#humanizer-patterns) for the full §1 to §25 pattern catalog, before and after examples, exceptions (`When not to act`), and sources.
+
+## References for this command
+
+Use the following references only where the instructions call for them.
+
+### humanizer-patterns
+
+# Humanizer pattern catalog
 
 ### A. Staging instead of stating
 

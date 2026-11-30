@@ -2,7 +2,7 @@
   "activation_ceiling": "implicit_local_pilot",
   "bundle_id": "frontier-engineering/11.7.0",
   "compatible_schema_epoch": 9,
-  "release_build_id": "build-82cd448738cc25b835f65b48",
+  "release_build_id": "build-d85ca67b888da39ed20adea1",
   "remote_writes": false,
   "schema_version": "frontier-engineering-bundle/2.0",
   "skills": {
@@ -38,7 +38,7 @@
     },
     "improve-docs": {
       "allow_implicit_invocation": false,
-      "root_hash": "sha256:fc6382bd3543bc941c09b34f9072255072fd5f3d5756b46230a12d8f38713354",
+      "root_hash": "sha256:6981798768ed93348ffe68239bbb6f4a6562af394ed852292c599c0f93531f6b",
       "version": "1.1.0"
     },
     "long-document-segmented-writing": {

@@ -1,6 +1,16 @@
 # Frontier Agent Skills
 
-Frontier Agent Skills (FAS) provides sixteen skills in `skills/` for software development, review, documentation, planning and evaluation. The current source bundle is `frontier-engineering/11.7.0`. FAS supports Codex, Pi, ZCode and Hermes Agent through their native skill or plugin mechanisms. It also includes a Qoder plugin manifest, but Qoder runtime behavior remains unverified.
+Frontier Agent Skills (FAS) provides sixteen skills in `skills/` for software development, review, documentation, planning and evaluation. The current source bundle is `frontier-engineering/11.7.0`. FAS supports Antigravity CLI (`agy`), Codex, Pi, ZCode and Hermes Agent through their native skill or plugin mechanisms. It also includes a Qoder plugin manifest, but Qoder runtime behavior remains unverified.
+
+## Install on Antigravity CLI (`agy`)
+
+Install the prebuilt plugin directly from GitHub:
+
+```sh
+agy plugin install https://github.com/Rycen7822/Frontier-Agent-skills/tree/main/plugins/frontier-engineering
+```
+
+Start a new `agy` session and try `/improve-docs Improve README.md for new users.` See [Antigravity CLI setup](docs/hosts.md#antigravity-cli-agy) for local-checkout installation and update instructions.
 
 ## Install on ZCode
 
@@ -33,7 +43,7 @@ Update the package and reload the catalog with:
 pi update --extensions
 ```
 
-Pi discovers added, renamed and removed skills from the package manifest. You do not need to edit `settings.json` when the skill set changes. For Codex, Hermes and Qoder installation, or migration from individual Pi skill paths, see [host installation and invocation](docs/hosts.md).
+Pi discovers added, renamed and removed skills from the package manifest. You do not need to edit `settings.json` when the skill set changes. For Antigravity CLI (`agy`), Codex, Hermes and Qoder installation, or migration from individual Pi skill paths, see [host installation and invocation](docs/hosts.md).
 
 ## Choose a skill
 
@@ -66,6 +76,7 @@ Direct invocation syntax and automatic selection vary by host.
 
 | Host | Direct invocation | Automatic-selection boundary |
 |---|---|---|
+| Antigravity CLI (`agy`) | `/<skill>` | Eleven skills are eligible. Clean Code Comments, Codebase Improve, Improve Docs, Reframe and Sharpen declare `disable-model-invocation: true` and stay out of the model-visible skill list. |
 | Codex | `$frontier-engineering-plugin:<skill>` | Nine skills are eligible. Clean Code Comments, Codebase Improve, Improve Docs, Reframe, Sharpen, Software Quality Workflows and Skill Evaluator require explicit invocation. |
 | Pi | `/skill:<skill>` | Eleven skills are eligible. Clean Code Comments, Codebase Improve, Improve Docs, Reframe and Sharpen require explicit invocation. |
 | Hermes | Native skill invocation, or `/clean-code-comments`, `/codebase-improve`, `/improve-docs`, `/reframe` and `/sharpen` | The five command adapters stay out of the model-visible skill catalog. Other skills use the native catalog. |

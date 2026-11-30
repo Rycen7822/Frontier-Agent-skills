@@ -8,7 +8,7 @@ The current source identity is `frontier-engineering/11.7.0` with schema epoch 9
 
 `bundle-manifest.json` defines the skill set, bundle version and test profiles. The bundle and Qoder manifests are generated from it. Pi's `package.json` registers both skill directories.
 
-Maintain `.zcode-plugin/plugin.json` and `marketplace.json` directly. Keep `skills/.manual/` out of ZCode's registered skill roots: ZCode scans the default `skills/` directory even when the manifest omits an individual skill, but skips dot directories other than `.system`. Run `python3 scripts/build_zcode_commands.py` after changing a manual skill or its Markdown references. Do not edit `.zcode-plugin/commands/*.md` by hand.
+Maintain `.zcode-plugin/plugin.json` and `marketplace.json` directly. Keep `skills/.manual/` out of ZCode's registered skill roots: ZCode scans the default `skills/` directory even when the manifest omits an individual skill, but skips dot directories other than `.system`. Run `python3 scripts/build_zcode_commands.py` after changing a manual skill or its Markdown references. Do not edit `.zcode-plugin/commands/*.md` by hand. Run `python3 scripts/build_agy_plugin.py` after changing any skill or `packaging/agy-plugin/plugin.json.template` to refresh `plugins/frontier-engineering/`. Do not edit files inside `plugins/frontier-engineering/` by hand.
 
 Check the generated identities and static contracts from the repository root:
 
@@ -16,10 +16,31 @@ Check the generated identities and static contracts from the repository root:
 python3 bundle/build_bundle_manifest.py --check
 python3 scripts/build_qoder_plugin.py --check
 python3 scripts/build_zcode_commands.py --check
+python3 scripts/build_agy_plugin.py --check
 python3 scripts/evaluate_static_contracts.py --check
 ```
 
 Run the applicable commands in the `quick`, `extended` and `release` arrays in `bundle-manifest.json`. Select the smallest relevant profile for ordinary changes. Broaden verification for failures, cross-cutting effects or material uncertainty. Plugin staging is a local packaging check and does not require model qualification. Building and publishing packages require neither model qualification nor an authorization JSON file. Public effects still follow the user's authorization.
+
+## Build an Antigravity (`agy`) plugin
+
+The native Antigravity plugin identity is `frontier-engineering` version 11.7.0 with display name `Frontier Engineering`. Because Antigravity scans `skills/` one level deep and enforces a 24,000-byte skill body cap, `scripts/build_agy_plugin.py` flattens all sixteen skills (including `skills/.manual/*`) into `plugins/frontier-engineering/skills/<skill>/`, verifies every `SKILL.md` body against the 24,000-byte limit and manual-invocation policy, and writes a native `plugin.json` from `packaging/agy-plugin/plugin.json.template`:
+
+```sh
+python3 scripts/build_agy_plugin.py --validate-cli
+python3 scripts/build_agy_plugin.py --check --validate-cli
+```
+
+To stage an isolated copy or a deterministic ZIP archive outside the repository, pass new `--output` and optional `--archive-output` paths (custom output paths are never overwritten):
+
+```sh
+python3 scripts/build_agy_plugin.py \
+  --output /tmp/fas-build/agy/frontier-engineering \
+  --archive-output /tmp/fas-build/agy/frontier-engineering.zip \
+  --validate-cli
+```
+
+`--validate-cli` runs `agy plugin validate --strict` against the plugin directory and optional archive.
 
 ## Build a Codex marketplace
 

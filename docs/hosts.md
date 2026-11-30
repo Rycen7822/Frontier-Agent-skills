@@ -6,11 +6,53 @@ FAS uses each host's native loading mechanism. Installation and package checks d
 
 | Host | Installation surface | Verified boundary |
 |---|---|---|
+| Antigravity CLI (`agy`) | Prebuilt native plugin at `plugins/frontier-engineering` (direct GitHub subfolder URL or local directory), or local `~/.gemini/config/skills.json` | Strict validation (`agy plugin validate --strict`), isolated installation (local directory and GitHub subfolder URL), listing and removal were checked with Antigravity CLI 1.5.20. |
 | Pi | One Git package with a native skill-discovery manifest | Package updates, model-prompt exclusion and explicit slash-command loading were checked with Pi 1.6.0. |
 | Codex | An installable plugin marketplace | Package validation and isolated Codex CLI installation and removal are checked without model calls. |
 | Hermes Agent | Native skill directories plus five standalone command plugins | Native catalog exclusion and command-message delivery are checked in an isolated Hermes home. |
 | Qoder | The repository's `.qoder-plugin/plugin.json` manifest | Manifest generation and package shape are checked. Runtime discovery and invocation policy are unverified. |
 | ZCode | The repository's `.zcode-plugin/plugin.json` manifest, installed through `marketplace.json` | ZCode CLI 0.16.9 was used to verify the installed skill and command catalogs. The desktop scanner's hidden-directory exclusion was checked in source. |
+
+## Antigravity CLI (`agy`)
+
+Install the prebuilt native plugin directly from GitHub with one command:
+
+```sh
+agy plugin install https://github.com/Rycen7822/Frontier-Agent-skills/tree/main/plugins/frontier-engineering
+```
+
+If you already have a local checkout of this repository, install from the checked-in directory directly:
+
+```sh
+agy plugin install ./plugins/frontier-engineering
+```
+
+Start a new `agy` session after installing or updating. Invoke any skill directly with `/<skill>`, for example:
+
+```text
+/code-review Review the current diff for actionable defects.
+/improve-docs Improve docs/install.md for a new contributor.
+```
+
+The checked-in `plugins/frontier-engineering/` directory stages all sixteen skills flat under `skills/` because the Antigravity plugin loader scans only one level under `skills/` and skips dot-prefixed subdirectories such as `skills/.manual/`. Clean Code Comments, Codebase Improve, Improve Docs, Reframe and Sharpen keep `disable-model-invocation: true` in their frontmatter, so Antigravity omits them from the model-visible skill list while exposing their `/<skill>` slash commands. The other eleven skills remain eligible for automatic selection.
+
+To update an installed plugin, uninstall the previous copy and reinstall it:
+
+```sh
+agy plugin uninstall frontier-engineering
+agy plugin install https://github.com/Rycen7822/Frontier-Agent-skills/tree/main/plugins/frontier-engineering
+```
+
+If you prefer live tracking of a local checkout without installing a plugin copy, register both skill directories in `~/.gemini/config/skills.json`:
+
+```json
+{
+  "entries": [
+    { "path": "/absolute/path/to/Frontier-Agent-skills/skills" },
+    { "path": "/absolute/path/to/Frontier-Agent-skills/skills/.manual" }
+  ]
+}
+```
 
 ## Pi
 

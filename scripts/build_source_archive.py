@@ -54,7 +54,7 @@ EXPECTED_SKILLS = {
     'writing-plans',
 }
 BUNDLE_ROOT_PREFIX = "frontier-engineering-bundle"
-BUNDLE_DIRECTORIES = {".qoder-plugin", ".zcode-plugin", "bundle", "docs", "evaluation", "packaging", "scripts", "tests"}
+BUNDLE_DIRECTORIES = {".qoder-plugin", ".zcode-plugin", "bundle", "docs", "evaluation", "packaging", "plugins", "scripts", "tests"}
 BUNDLE_FILES = {
     "README.md",
     "RELEASE_NOTES.md",
